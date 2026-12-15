@@ -26,7 +26,7 @@ DMIT 的核心竞争优势在于其独特的网络资源储备：旗下服务器
 
 ## 产品线说明
 
-DMIT 目前主要提供以下四大产品线，各有侧重：
+DMIT 目前主要提供以下三大产品线，各有侧重：
 
 | 产品线 | 线路 | 定位 | 适合场景 |
 |--------|------|------|---------|
@@ -38,29 +38,31 @@ DMIT 目前主要提供以下四大产品线，各有侧重：
 
 ## 热门套餐一览
 
-以下为截至 2026 年 7 月各系列代表性套餐，价格单位为美元/月：
+以下为截至 2026 年 12 月 15 日的洛杉矶 AS3 代表性套餐，价格单位为美元/月：
+
+[洛杉矶 AS3 补货与选购指南](https://dmitguide.github.io/posts/lax-as3-restock-2026/) · 本轮涉及 PRO 与 Tier1，价格和库存以官网为准。
 
 ### 🔥 洛杉矶 Premium 系列（顶级直连）
 
 | 套餐名称 | CPU | 内存 | SSD | 流量 | 端口 | 月价 | 直达链接 |
 |---------|-----|------|-----|------|------|------|---------|
-| LAX.Premium.AS3.TINY | 1 核 | 2 GB | 20 GB | 1000 GB | 1 Gbps | $10.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=253) |
-| LAX.Premium.AS3.Pocket | 2 核 | 2 GB | 40 GB | 1500 GB | 4 Gbps | $16.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=254) |
-| LAX.Premium.AS3.STARTER | 2 核 | 2 GB | 80 GB | 3000 GB | 10 Gbps | $34.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=255) |
-| LAX.Premium.AS3.MINI | 4 核 | 4 GB | 80 GB | 5000 GB | 10 Gbps | $62.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=256) |
-| LAX.Premium.AS3.MICRO | 4 核 | 4 GB | 160 GB | 7000 GB | 10 Gbps | $87.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=257) |
-| LAX.Premium.AS3.MEDIUM | 6 核 | 8 GB | 160 GB | 15000 GB | 10 Gbps | $199.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=258) |
+| LAX.Premium.AS3.TINY | 1 核 | 2 GB | 20 GB | 1000 GB | 1 Gbps | $11.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=253) |
+| LAX.Premium.AS3.Pocket | 2 核 | 2 GB | 40 GB | 1500 GB | 4 Gbps | $17.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=254) |
+| LAX.Premium.AS3.STARTER | 2 核 | 2 GB | 80 GB | 3000 GB | 10 Gbps | $37.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=255) |
+| LAX.Premium.AS3.MINI | 4 核 | 4 GB | 80 GB | 5000 GB | 10 Gbps | $67.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=256) |
+| LAX.Premium.AS3.MICRO | 4 核 | 4 GB | 160 GB | 7000 GB | 10 Gbps | $95.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=257) |
+| LAX.Premium.AS3.MEDIUM | 6 核 | 8 GB | 160 GB | 15000 GB | 10 Gbps | $219.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=258) |
 
 ### 🚀 洛杉矶 Eyeball 系列（高端优化）
 
 | 套餐名称 | CPU | 内存 | SSD | 流量 | 端口 | 月价 | 直达链接 |
 |---------|-----|------|-----|------|------|------|---------|
-| LAX.Eyeball.AS3.TINY | 1 核 | 2 GB | 20 GB | 1500 GB | 2 Gbps | $10.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=259) |
-| LAX.Eyeball.AS3.Pocket | 2 核 | 2 GB | 40 GB | 3000 GB | 4 Gbps | $16.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=260) |
-| LAX.Eyeball.AS3.STARTER | 2 核 | 2 GB | 80 GB | 5000 GB | 10 Gbps | $34.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=261) |
-| LAX.Eyeball.AS3.MINI | 4 核 | 4 GB | 80 GB | 10000 GB | 10 Gbps | $62.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=262) |
-| LAX.Eyeball.AS3.MICRO | 4 核 | 4 GB | 160 GB | 14000 GB | 10 Gbps | $87.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=263) |
-| LAX.Eyeball.AS3.MEDIUM | 6 核 | 8 GB | 160 GB | 30000 GB | 10 Gbps | $199.90 | [立即购买](https://www.dmit.io/aff.php?aff=23702&pid=264) |
+| LAX.Eyeball.AS3.TINY | 1 核 | 2 GB | 20 GB | 1500 GB | 2 Gbps | $11.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=259) |
+| LAX.Eyeball.AS3.Pocket | 2 核 | 2 GB | 40 GB | 3000 GB | 4 Gbps | $17.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=260) |
+| LAX.Eyeball.AS3.STARTER | 2 核 | 2 GB | 80 GB | 5000 GB | 10 Gbps | $37.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=261) |
+| LAX.Eyeball.AS3.MINI | 4 核 | 4 GB | 80 GB | 10000 GB | 10 Gbps | $67.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=262) |
+| LAX.Eyeball.AS3.MICRO | 4 核 | 4 GB | 160 GB | 14000 GB | 10 Gbps | $95.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=263) |
+| LAX.Eyeball.AS3.MEDIUM | 6 核 | 8 GB | 160 GB | 30000 GB | 10 Gbps | $219.90 | [查看库存](https://www.dmit.io/aff.php?aff=23702&pid=264) |
 
 > 💡 **选购技巧**：
 > - **Premium 系列**：回国网络极致优化，晚高峰依然坚挺，适合核心生产环境和对延迟极其敏感的业务。
@@ -81,7 +83,7 @@ DMIT 是国内少数能稳定提供 **电信 CN2 GIA + 联通 AS9929** 双优化
 完美支持 **支付宝（Alipay）** 和 **微信支付（WeChat Pay）**，国内用户无需信用卡，扫码即可完成购买。
 
 ### ✅ 弹性配置，按需选择
-从入门级 $10.90/月的 TINY 套餐，到企业级千美元套餐，覆盖个人开发者到中大型企业的全场景需求。
+从洛杉矶 Tier1 TINY $6.90/月，到企业级千美元套餐，覆盖个人开发者到中大型企业的全场景需求。
 
 ---
 
@@ -91,7 +93,7 @@ DMIT 是国内少数能稳定提供 **电信 CN2 GIA + 联通 AS9929** 双优化
 本 GitHub 仓库是 **[dmitguide.github.io](https://dmitguide.github.io)** 的源码仓库，网站内包含：
 
 - 📖 **[DMIT VPS 完整购买教程](https://dmitguide.github.io/posts/how-to-buy-and-use-dmit)** — 从注册到 SSH 登录全流程图文详解
-- 🛒 **[最新套餐与产品速查](https://dmitguide.github.io)** — 实时同步的 DMIT 官方产品数据
+- 🛒 **[最新套餐与产品速查](https://dmitguide.github.io)** — 查看 DMIT 参考价格与配置
 
 > ⭐ 如果本项目对你有帮助，欢迎点击右上角 **Star** 支持！
 

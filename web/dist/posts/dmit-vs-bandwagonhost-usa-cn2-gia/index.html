@@ -1,33 +1,5 @@
 <!DOCTYPE html><html lang="zh" data-astro-cid-gysqo7gh> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>搬瓦工与 DMIT 美西 CN2 GIA 深度横评：洛杉矶主力机型网络与性能实测</title><meta name="description" content="全面对比搬瓦工与 DMIT 洛杉矶 CN2 GIA VPS。基于 100 次 Ping 真实网络测速与 Sysbench 算力跑分，深度拆解三网去回程优化、原生与广播 IP 差异、硬件批次抽奖及主流套餐性价比，给出清晰不踩坑的选购建议。"><script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. 处理动态 aff 链接
-      const links = document.querySelectorAll('a[href^="aff://"], a[href^="aff-bwh://"], a[href^="aff-dmit://"]');
-      links.forEach(link => {
-        const href = link.getAttribute('href') || '';
-        let realUrl = '';
-        if (href.startsWith('aff-bwh://')) {
-          const pid = href.replace('aff-bwh://', '');
-          realUrl = pid && pid !== 'base' ? 'https://bwh81.net/aff.php?aff=75629&pid=' + pid : 'https://bwh81.net/aff.php?aff=75629';
-        } else if (href.startsWith('aff-dmit://')) {
-          const pid = href.replace('aff-dmit://', '');
-          realUrl = pid && pid !== 'base' ? 'https://www.dmit.io/aff.php?aff=23702&pid=' + pid : 'https://www.dmit.io/aff.php?aff=23702';
-        } else if (href.startsWith('aff://')) {
-          const path = href.replace('aff://', '');
-          if (path.startsWith('bwh/')) {
-            const pid = path.replace('bwh/', '');
-            realUrl = pid && pid !== 'base' ? 'https://bwh81.net/aff.php?aff=75629&pid=' + pid : 'https://bwh81.net/aff.php?aff=75629';
-          } else {
-            const pid = path.replace('dmit/', '');
-            realUrl = pid && pid !== 'base' ? 'https://www.dmit.io/aff.php?aff=23702&pid=' + pid : 'https://www.dmit.io/aff.php?aff=23702';
-          }
-        }
-        if (realUrl) {
-          link.setAttribute('href', realUrl);
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener noreferrer');
-        }
-      });
-
       // 2. 进度条逻辑
       const progressBar = document.getElementById('progress-bar');
       window.addEventListener('scroll', () => {
@@ -64,14 +36,15 @@
         wrapper.appendChild(table);
       });
     });
-  </script><style>.navbar[data-astro-cid-5blmo7yk]{background:#0f172af2;backdrop-filter:blur(12px);border-bottom:1px solid rgba(51,65,85,.6);position:sticky;top:0;z-index:100}.nav-inner[data-astro-cid-5blmo7yk]{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:2rem;height:60px}.logo[data-astro-cid-5blmo7yk]{display:flex;align-items:center;gap:.5rem;text-decoration:none;flex-shrink:0}.logo-icon[data-astro-cid-5blmo7yk]{font-size:1.3rem}.logo-text[data-astro-cid-5blmo7yk]{font-weight:800;font-size:1.1rem;color:#f1f5f9;letter-spacing:-.5px}.nav-links[data-astro-cid-5blmo7yk]{display:flex;list-style:none;margin:0;padding:0;gap:.25rem;flex:1}.nav-link[data-astro-cid-5blmo7yk]{display:block;padding:.4rem .75rem;border-radius:6px;color:#94a3b8;text-decoration:none;font-size:.9rem;font-weight:500;transition:all .15s;white-space:nowrap}.nav-link[data-astro-cid-5blmo7yk]:hover{color:#f1f5f9;background:#ffffff0f}.nav-link[data-astro-cid-5blmo7yk].active{color:#60a5fa;background:#3b82f61f}.nav-cta[data-astro-cid-5blmo7yk]{display:inline-block;padding:.45rem 1rem;background:#7c3aed33;border:1px solid rgba(167,139,250,.4);color:#c4b5fd;font-weight:700;font-size:.85rem;border-radius:8px;text-decoration:none;white-space:nowrap;transition:all .15s;flex-shrink:0}.nav-cta[data-astro-cid-5blmo7yk]:hover{background:#7c3aed59;color:#ddd6fe}.nav-cta-mirror[data-astro-cid-5blmo7yk]{background:#06b6d426;border-color:#22d3ee59;color:#67e8f9}.nav-cta-mirror[data-astro-cid-5blmo7yk]:hover{background:#06b6d44d;color:#a5f3fc}@media(max-width:640px){.nav-links[data-astro-cid-5blmo7yk]{gap:0}.nav-link[data-astro-cid-5blmo7yk]{padding:.4rem .5rem;font-size:.82rem}.nav-cta[data-astro-cid-5blmo7yk]{display:none}}
-</style>
-<link rel="stylesheet" href="/_astro/_slug_.DAgqZviE.css"></head> <body data-astro-cid-gysqo7gh> <div class="progress-wrap" data-astro-cid-gysqo7gh><div id="progress-bar" data-astro-cid-gysqo7gh></div></div> <nav class="navbar" data-astro-cid-5blmo7yk> <div class="nav-inner" data-astro-cid-5blmo7yk> <!-- Logo --> <a href="/" class="logo" data-astro-cid-5blmo7yk> <span class="logo-icon" data-astro-cid-5blmo7yk>⚡</span> <span class="logo-text" data-astro-cid-5blmo7yk>DMIT 优选指南</span> </a> <!-- 链接 --> <ul class="nav-links" data-astro-cid-5blmo7yk> <li data-astro-cid-5blmo7yk> <a href="/" class="nav-link " data-astro-cid-5blmo7yk> 首页 </a> </li><li data-astro-cid-5blmo7yk> <a href="/products" class="nav-link " data-astro-cid-5blmo7yk> 套餐列表 </a> </li><li data-astro-cid-5blmo7yk> <a href="/scenarios" class="nav-link " data-astro-cid-5blmo7yk> 场景推荐 </a> </li><li data-astro-cid-5blmo7yk> <a href="/coupons" class="nav-link " data-astro-cid-5blmo7yk> 优惠码 </a> </li><li data-astro-cid-5blmo7yk> <a href="/posts" class="nav-link active" data-astro-cid-5blmo7yk> 教程 </a> </li> </ul> <!-- CTA --> <a href="https://www.dmit.io/aff.php?aff=23702" target="_blank" class="nav-cta nav-cta-mirror" data-astro-cid-5blmo7yk>
+  </script><link rel="stylesheet" href="/_astro/_slug_.CuLGuGOH.css">
+<style>.navbar[data-astro-cid-5blmo7yk]{background:#0f172af2;backdrop-filter:blur(12px);border-bottom:1px solid rgba(51,65,85,.6);position:sticky;top:0;z-index:100}.nav-inner[data-astro-cid-5blmo7yk]{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:2rem;height:60px}.logo[data-astro-cid-5blmo7yk]{display:flex;align-items:center;gap:.5rem;text-decoration:none;flex-shrink:0}.logo-icon[data-astro-cid-5blmo7yk]{font-size:1.3rem}.logo-text[data-astro-cid-5blmo7yk]{font-weight:800;font-size:1.1rem;color:#f1f5f9;letter-spacing:-.5px}.nav-links[data-astro-cid-5blmo7yk]{display:flex;list-style:none;margin:0;padding:0;gap:.25rem;flex:1}.nav-link[data-astro-cid-5blmo7yk]{display:block;padding:.4rem .75rem;border-radius:6px;color:#94a3b8;text-decoration:none;font-size:.9rem;font-weight:500;transition:all .15s;white-space:nowrap}.nav-link[data-astro-cid-5blmo7yk]:hover{color:#f1f5f9;background:#ffffff0f}.nav-link[data-astro-cid-5blmo7yk].active{color:#60a5fa;background:#3b82f61f}.nav-cta[data-astro-cid-5blmo7yk]{display:inline-block;padding:.45rem 1rem;background:#7c3aed33;border:1px solid rgba(167,139,250,.4);color:#c4b5fd;font-weight:700;font-size:.85rem;border-radius:8px;text-decoration:none;white-space:nowrap;transition:all .15s;flex-shrink:0}.nav-cta[data-astro-cid-5blmo7yk]:hover{background:#7c3aed59;color:#ddd6fe}.nav-cta-mirror[data-astro-cid-5blmo7yk]{background:#06b6d426;border-color:#22d3ee59;color:#67e8f9}.nav-cta-mirror[data-astro-cid-5blmo7yk]:hover{background:#06b6d44d;color:#a5f3fc}@media(max-width:640px){.nav-links[data-astro-cid-5blmo7yk]{gap:0}.nav-link[data-astro-cid-5blmo7yk]{padding:.4rem .5rem;font-size:.82rem}.nav-cta[data-astro-cid-5blmo7yk]{display:none}}
+</style></head> <body data-astro-cid-gysqo7gh> <div class="progress-wrap" data-astro-cid-gysqo7gh><div id="progress-bar" data-astro-cid-gysqo7gh></div></div> <nav class="navbar" data-astro-cid-5blmo7yk> <div class="nav-inner" data-astro-cid-5blmo7yk> <!-- Logo --> <a href="/" class="logo" data-astro-cid-5blmo7yk> <span class="logo-icon" data-astro-cid-5blmo7yk>⚡</span> <span class="logo-text" data-astro-cid-5blmo7yk>DMIT 优选指南</span> </a> <!-- 链接 --> <ul class="nav-links" data-astro-cid-5blmo7yk> <li data-astro-cid-5blmo7yk> <a href="/" class="nav-link " data-astro-cid-5blmo7yk> 首页 </a> </li><li data-astro-cid-5blmo7yk> <a href="/products" class="nav-link " data-astro-cid-5blmo7yk> 套餐列表 </a> </li><li data-astro-cid-5blmo7yk> <a href="/scenarios" class="nav-link " data-astro-cid-5blmo7yk> 场景推荐 </a> </li><li data-astro-cid-5blmo7yk> <a href="/coupons" class="nav-link " data-astro-cid-5blmo7yk> 优惠码 </a> </li><li data-astro-cid-5blmo7yk> <a href="/posts" class="nav-link active" data-astro-cid-5blmo7yk> 教程 </a> </li> </ul> <!-- CTA --> <a href="https://www.dmit.io/aff.php?aff=23702" target="_blank" rel="sponsored noopener noreferrer" data-position="navbar" class="nav-cta nav-cta-mirror" data-astro-cid-5blmo7yk>
 🌐 官网地址
 </a> <a href="/coupons" class="nav-cta" data-astro-cid-5blmo7yk>
 🎟️ 领优惠码
-</a> </div> </nav>  <div class="hero" data-astro-cid-gysqo7gh> <div class="badge" data-astro-cid-gysqo7gh>对比</div> <h1 data-astro-cid-gysqo7gh>搬瓦工与 DMIT 美西 CN2 GIA 深度横评：洛杉矶主力机型网络与性能实测</h1> <div class="meta" data-astro-cid-gysqo7gh>最后更新于 2026-09-30</div> </div> <div class="main-layout" data-astro-cid-gysqo7gh> <!-- ToC Sidebar --> <aside class="sidebar" data-astro-cid-gysqo7gh> <div class="toc-title" data-astro-cid-gysqo7gh>本文目录</div> <ul class="toc-list" data-astro-cid-gysqo7gh> <li class="toc-item" data-astro-cid-gysqo7gh> <a href="#核心定位与选购画像" data-astro-cid-gysqo7gh>核心定位与选购画像</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#网络路由与丢包实测" data-astro-cid-gysqo7gh>网络路由与丢包实测</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#cpu-算力与硬件梯队" data-astro-cid-gysqo7gh>CPU 算力与硬件梯队</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#主力套餐与性价比算账" data-astro-cid-gysqo7gh>主力套餐与性价比算账</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#ip-归属与原生属性差异" data-astro-cid-gysqo7gh>IP 归属与原生属性差异</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#控制面板与日常运维" data-astro-cid-gysqo7gh>控制面板与日常运维</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#选购决策与最终建议" data-astro-cid-gysqo7gh>选购决策与最终建议</a> </li> </ul> </aside> <div class="content-wrap" data-astro-cid-gysqo7gh> <article class="prose" data-astro-cid-gysqo7gh> <p>在高端优化网络 VPS 市场中，美国西海岸洛杉矶是兵家必争的主战场。相比香港和日本机房高昂的带宽成本，美西能够在保障优质回国延迟的同时，提供 1Gbps 甚至 2.5Gbps 的超大带宽。</p>
-<p>因此，美西机房一直是外贸建站、高频 API 与大吞吐量中转业务的绝对主力。而在洛杉矶高端回国专线领域，<a href="aff://base">DMIT</a> 与 <a href="aff-bwh://base">搬瓦工 (BandwagonHost)</a> 拥有最高的市场知名度与口碑。</p>
+</a> </div> </nav>  <script type="module">document.addEventListener("click",s=>{const e=s.target instanceof Element?s.target.closest('a[rel~="sponsored"]'):null;if(!e)return;const a=new URL(e.href),t=a.searchParams.get("pid")||"base",n=e.dataset.position||(e.closest("table")?"table":"article"),c=/^25[3-8]$/.test(t)?"LAX PRO AS3":/^27[0-4]$/.test(t)?"LAX Tier1 AS3":/^(259|26[0-4])$/.test(t)?"LAX EB AS3":"other",o=window;(o.dataLayer??=[]).push({event:"affiliate_click",page:location.pathname,position:n,pid:t,series:c,merchant:a.hostname,source:new URLSearchParams(location.search).get("utm_source")||"unspecified"})});</script> <div class="hero" data-astro-cid-gysqo7gh> <div class="badge" data-astro-cid-gysqo7gh>对比</div> <h1 data-astro-cid-gysqo7gh>搬瓦工与 DMIT 美西 CN2 GIA 深度横评：洛杉矶主力机型网络与性能实测</h1> <div class="meta" data-astro-cid-gysqo7gh>最后更新于 2026-12-15</div> </div> <div class="main-layout" data-astro-cid-gysqo7gh> <!-- ToC Sidebar --> <aside class="sidebar" data-astro-cid-gysqo7gh> <div class="toc-title" data-astro-cid-gysqo7gh>本文目录</div> <ul class="toc-list" data-astro-cid-gysqo7gh> <li class="toc-item" data-astro-cid-gysqo7gh> <a href="#核心定位与选购画像" data-astro-cid-gysqo7gh>核心定位与选购画像</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#网络路由与丢包实测" data-astro-cid-gysqo7gh>网络路由与丢包实测</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#cpu-算力与硬件梯队" data-astro-cid-gysqo7gh>CPU 算力与硬件梯队</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#主力套餐与性价比算账" data-astro-cid-gysqo7gh>主力套餐与性价比算账</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#ip-归属与原生属性差异" data-astro-cid-gysqo7gh>IP 归属与原生属性差异</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#控制面板与日常运维" data-astro-cid-gysqo7gh>控制面板与日常运维</a> </li><li class="toc-item" data-astro-cid-gysqo7gh> <a href="#选购决策与最终建议" data-astro-cid-gysqo7gh>选购决策与最终建议</a> </li> </ul> </aside> <div class="content-wrap" data-astro-cid-gysqo7gh> <article class="prose" data-astro-cid-gysqo7gh> <p>本文保留 2026 年 9 月 30 日的测试记录。12 月 15 日更新了 DMIT 洛杉矶 PRO TINY 的公开月价，其他测试结果和搬瓦工报价仍对应原评测时间。</p>
+<p><small>通过本文推广链接购买，本站可能获得佣金，你的付款金额不变。</small></p>
+<p>美西机房一直是外贸建站、高频 API 与大吞吐量中转业务的绝对主力。而在洛杉矶高端回国专线领域，<a href="https://www.dmit.io/aff.php?aff=23702" target="_blank" rel="sponsored noopener noreferrer">DMIT</a> 与 <a href="https://bwh81.net/aff.php?aff=75629" target="_blank" rel="sponsored noopener noreferrer">搬瓦工 (BandwagonHost)</a> 拥有最高的市场知名度与口碑。</p>
 <p>本文将基于真实网络测速与标准 Sysbench CPU 跑分数据，对两家在网络路由、IP 属性、硬件算力、资费套餐及日常运维上的实际表现展开客观拆解。</p>
 <h2 id="核心定位与选购画像">核心定位与选购画像</h2>
 <p>两家服务商虽然都将洛杉矶作为王牌节点，但在底层产品打造与运营策略上有着截然不同。</p>
@@ -88,7 +61,7 @@
         <li><strong>灵活账单周期：</strong>提供友好月付门槛，用量超标限速 4Mbps 不停机</li>
       </ul>
     </div>
-    <a href="aff://253" target="_blank" rel="noopener noreferrer" style="display: block; margin-top: 1.25rem; text-align: center; background: #2563eb; color: #ffffff; padding: 0.65rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购 DMIT 洛杉矶方案 →</a>
+    <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer" style="display: block; margin-top: 1.25rem; text-align: center; background: #2563eb; color: #ffffff; padding: 0.65rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购 DMIT 洛杉矶方案 →</a>
   </div>
   <div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #f97316; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);">
     <div>
@@ -102,10 +75,10 @@
         <li><strong>多机房自由漫游：</strong>支持在洛杉矶、日本软银与欧洲等节点之间任意切换</li>
       </ul>
     </div>
-    <a href="aff-bwh://87" target="_blank" rel="noopener noreferrer" style="display: block; margin-top: 1.25rem; text-align: center; background: #ea580c; color: #ffffff; padding: 0.65rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购搬瓦工 GIA 方案 →</a>
+    <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer" style="display: block; margin-top: 1.25rem; text-align: center; background: #ea580c; color: #ffffff; padding: 0.65rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购搬瓦工 GIA 方案 →</a>
   </div>
 </div>
-<p>看完定位对比后，如果你看重 2GB 内存与三网全 GIA 回程，可直接决策 <a href="aff://253">选购 DMIT 洛杉矶方案</a>；如果看重 2.5Gbps 大带宽突发与自由切换机房，推荐 <a href="aff-bwh://87">选购搬瓦工 2.5G GIA 方案</a>。</p>
+<p>看完定位对比后，如果你看重 2GB 内存与三网全 GIA 回程，可直接决策 <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer">选购 DMIT 洛杉矶方案</a>；如果看重 2.5Gbps 大带宽突发与自由切换机房，推荐 <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer">选购搬瓦工 2.5G GIA 方案</a>。</p>
 <h2 id="网络路由与丢包实测">网络路由与丢包实测</h2>
 <p>在底层骨干网络架构上，两家均投入了重金采购顶级回国专线，但路由策略有非常大的差异。</p>
 <p>DMIT LAX.Pro 系列的去程采用三网优化（电信 CN2 GIA、移动 CMIN2、联通 CUP 高端通道）；回程方面，三网全部统一走中国电信顶级 <strong>CN2 GIA (AS4809)</strong> 高速回国（若选购其 Eyeball/EB 系列，移动回程还会单独接入 CMIN2）。</p>
@@ -135,7 +108,7 @@
       </div>
     </div>
     <div style="margin-top: 1rem; text-align: center;">
-      <a href="aff://253" target="_blank" rel="noopener noreferrer" style="display: block; background: #2563eb; color: #ffffff; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none;">直接决策：选购 DMIT 洛杉矶方案 →</a>
+      <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer" style="display: block; background: #2563eb; color: #ffffff; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none;">直接决策：选购 DMIT 洛杉矶方案 →</a>
     </div>
   </div>
   <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; box-shadow: 0 2px 5px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between;">
@@ -152,14 +125,14 @@
       </div>
     </div>
     <div style="margin-top: 1rem; text-align: center;">
-      <a href="aff-bwh://87" target="_blank" rel="noopener noreferrer" style="display: block; background: #ea580c; color: #ffffff; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none;">直接决策：选购搬瓦工 GIA 方案 →</a>
+      <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer" style="display: block; background: #ea580c; color: #ffffff; padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none;">直接决策：选购搬瓦工 GIA 方案 →</a>
     </div>
   </div>
 </div>
-<p>看重三网独立精品专线且不希望超量断网：👉 <a href="aff://253">直达选购 DMIT LAX.AS3.Pro.TINY</a>；追求 2.5Gbps 极致大带宽与零丢包冲刺：👉 <a href="aff-bwh://87">直达选购搬瓦工 2.5G CN2 GIA</a>。</p>
+<p>看重三网独立精品专线且不希望超量断网：👉 <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer">直达选购 DMIT LAX.AS3.Pro.TINY</a>；追求 2.5Gbps 极致大带宽与零丢包冲刺：👉 <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer">直达选购搬瓦工 2.5G CN2 GIA</a>。</p>
 <h2 id="cpu-算力与硬件梯队">CPU 算力与硬件梯队</h2>
 <p>除了网络通路，宿主机 CPU 算力直接关系到编译脚本、运行数据库以及高并发承载能力。我们统一采用 <code>sysbench cpu --time=60 run</code> 进行满载跑分。</p>
-<p>需要特别说明的是，本次参与评测的 DMIT 机型基于其经典的 <strong>AS3 硬件平台</strong>。该平台属于上线较早的硬件系列，但价格最平易近人，单核跑分依然稳居 3500 分上下。</p>
+<p>本次参与评测的 DMIT 机型基于 <strong>AS3 硬件平台</strong>。原测试单核跑分在 3500 分上下。<a href="https://www.dmit.io/pages/location/los-angeles">DMIT 洛杉矶机房页</a>提示 AS3 仍在优化，磁盘性能和服务等级保障（SLA）可能低于成熟平台。</p>
 <p>若业务对极端算力有苛刻要求，DMIT 还提供了更新一代的 <strong>AN4 / AN5 平台</strong>。不过新平台起步配置为 4 核 4GB，门槛相对更高，更偏向重负载生产环境。</p>
 <p>相比之下，搬瓦工由于运营年限较长，宿主机批次跨度大，开机存在显著的“硬件抽奖”现象。</p>
 
@@ -204,9 +177,9 @@
 
 <table><thead><tr><th align="left">硬件平台 / 批次</th><th align="left">分配核心</th><th align="left">Sysbench 单核</th><th align="left">Sysbench 多核</th><th align="left">算力特质分析</th></tr></thead><tbody><tr><td align="left"><strong>DMIT AS3 (平价主力)</strong></td><td align="left">1 vCore</td><td align="left">~3500 分</td><td align="left">~3500 分</td><td align="left">入门资费低，单核算力表现稳定无波动</td></tr><tr><td align="left"><strong>DMIT AN4 / AN5 (高端)</strong></td><td align="left">4 vCores 起</td><td align="left">4000+ 分</td><td align="left">14000+ 分</td><td align="left">最新 EPYC 架构，门槛高（起步 4 核 4GB）</td></tr><tr><td align="left"><strong>搬瓦工 (新硬件批次)</strong></td><td align="left">2 vCores</td><td align="left">~2000 分</td><td align="left">~4000 分</td><td align="left">双核释放充分，高并发多任务表现出色</td></tr><tr><td align="left"><strong>搬瓦工 (老硬件批次)</strong></td><td align="left">2 vCores</td><td align="left">~1000 分</td><td align="left">~2000 分</td><td align="left">存量老母鸡性能疲软，存在开机抽奖现象</td></tr></tbody></table>
 <p>若分配到搬瓦工的新批次母鸡，双核全开能斩获 4000 分左右，多任务爆发力极佳；但若分到老批次母鸡，单核仅约 1000 分，双核满载也只有 2000 分出头。</p>
-<p>如果注重算力确定性、希望每分钱都买到固定单核性能，建议直接选购 <a href="aff://253">DMIT AS3 基础方案</a>；如果希望体验双核多任务并碰运气抽新母鸡，可考虑 <a href="aff-bwh://87">搬瓦工 GIA 方案</a>。</p>
+<p>如果注重算力确定性、希望每分钱都买到固定单核性能，建议直接选购 <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer">DMIT AS3 基础方案</a>；如果希望体验双核多任务并碰运气抽新母鸡，可考虑 <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer">搬瓦工 GIA 方案</a>。</p>
 <h2 id="主力套餐与性价比算账">主力套餐与性价比算账</h2>
-<p>在主流走量机型上，两家均推出了平衡性极佳的代表作：DMIT 的平价入门款 <a href="aff://253">LAX.AS3.Pro.TINY</a> 与搬瓦工经典的 <a href="aff-bwh://87">2.5G CN2 GIA 季付方案</a>。</p>
+<p>想看本次补货的其他型号，可以直接查阅 <a href="/posts/lax-as3-restock-2026/">DMIT 洛杉矶 AS3 补货与 PRO、Tier1 价格表</a>。Tier1 没有大陆专项优化，本文比较 CN2 GIA 线路，选用的是 DMIT 的平价入门款 <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer">LAX.AS3.Pro.TINY</a> 与搬瓦工经典的 <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer">2.5G CN2 GIA 季付方案</a>。</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin: 1.5rem 0;">
   <div style="background: linear-gradient(145deg, #f0fdf4, #ffffff); border: 2px solid #bbf7d0; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
     <div>
@@ -215,7 +188,7 @@
         <span style="background: #dcfce7; color: #15803d; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;">轻量首选</span>
       </div>
       <div style="font-size: 1.6rem; font-weight: 900; color: #15803d; margin-bottom: 1rem;">
-        $10.90 <span style="font-size: 0.85rem; font-weight: 500; color: #64748b;">/ 月 (支持月付)</span>
+        $11.90 <span style="font-size: 0.85rem; font-weight: 500; color: #64748b;">/ 月 (支持月付)</span>
       </div>
       <div style="font-size: 0.9rem; color: #374151; line-height: 1.8; margin-bottom: 1.25rem;">
         <div>🔹 <strong>算力：</strong>1 vCore / 2.0GB 内存</div>
@@ -224,7 +197,7 @@
         <div>🔹 <strong>保障：</strong>超额降速 4Mbps 不停机</div>
       </div>
     </div>
-    <a href="aff://253" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center; background: #16a34a; color: #ffffff; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: all 0.2s;">
+    <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer" style="display: block; text-align: center; background: #16a34a; color: #ffffff; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: all 0.2s;">
       前往选购 DMIT TINY 方案 →
     </a>
   </div>
@@ -244,12 +217,12 @@
         <div>🔸 <strong>特性：</strong>支持机房自由迁移与快照</div>
       </div>
     </div>
-    <a href="aff-bwh://87" target="_blank" rel="noopener noreferrer" style="display: block; text-align: center; background: #ea580c; color: #ffffff; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: all 0.2s;">
+    <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer" style="display: block; text-align: center; background: #ea580c; color: #ffffff; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: all 0.2s;">
       前往选购搬瓦工 GIA 方案 →
     </a>
   </div>
 </div>
-<p>DMIT 的优势在于内存慷慨，标配了 2.0GB 充裕空间，且支持月付，启动成本仅十美元出头；流量用尽后还提供 4Mbps 无限量保活，业务不会直接断网。</p>
+<p>DMIT 的优势在于内存慷慨，标配了 2.0GB 充裕空间，且支持月付，首月参考价为 $11.90；流量用尽后还提供 4Mbps 无限量保活，业务不会直接断网。</p>
 <p>搬瓦工的杀手锏则是 2.5Gbps 超大突发上行，瞬间拉取大流量文件的爆发力无与伦比；虽然起步需要季付且内存为 1.0GB，但在极限吞吐上更具上限。</p>
 <h2 id="ip-归属与原生属性差异">IP 归属与原生属性差异</h2>
 <p>除了网络路由与硬件参数，IP 地址的纯净度与归属地属性是决定服务稳定性的另一重要考量。</p>
@@ -262,15 +235,15 @@
 <p>搬瓦工自研的 KiwiVM 面板在业界广受赞誉，不仅提供免费快照与整机镜像备份，更支持在洛杉矶、日本软银、欧洲等十几个机房之间随时无缝迁移，灵活性拉满。</p>
 <p>DMIT 则侧重严谨规范的云主机管理。其 IP 治理极为严厉，分配的 IP 段信誉极佳，极少被各类流媒体或 CDN 误判拉黑，但实例固定在洛杉矶，不支持跨大洲切机房。</p>
 <h2 id="选购决策与最终建议">选购决策与最终建议</h2>
-<p>如果你追求即开即用、重视 2GB 内存跑应用容器、希望月付无压力，并且看重三网回程全部强制走 CN2 GIA 的极致网络，<a href="aff://253">DMIT LAX.AS3.Pro.TINY</a> 是最省心稳妥的选择。</p>
-<p>如果你更看重 2.5Gbps 超大突发带宽、高度依赖自动快照容灾备份，或者看重全球多机房随时自由切换的便利，老牌的 <a href="aff-bwh://87">搬瓦工 2.5G CN2 GIA 方案</a> 依然是无可替代的旗舰之选。</p>
+<p>如果你追求即开即用、重视 2GB 内存跑应用容器、希望月付无压力，并且看重三网回程全部强制走 CN2 GIA 的极致网络，<a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer">DMIT LAX.AS3.Pro.TINY</a> 是最省心稳妥的选择。</p>
+<p>如果你更看重 2.5Gbps 超大突发带宽、高度依赖自动快照容灾备份，或者看重全球多机房随时自由切换的便利，老牌的 <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer">搬瓦工 2.5G CN2 GIA 方案</a> 依然是无可替代的旗舰之选。</p>
 <div style="background: linear-gradient(135deg, #0f172a, #1e3a8a); border-radius: 12px; padding: 1.5rem 1.75rem; color: #ffffff; margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
   <div>
     <div style="font-weight: 800; font-size: 1.15rem; margin-bottom: 0.25rem;">准备好开启高品质美西 CN2 GIA 网络了吗？</div>
     <div style="font-size: 0.88rem; color: #94a3b8;">两款主力方案均配备顶级回国路由，按需选购即刻部署</div>
   </div>
   <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-    <a href="aff://253" target="_blank" rel="noopener noreferrer" style="background: #2563eb; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购 DMIT TINY →</a>
-    <a href="aff-bwh://87" target="_blank" rel="noopener noreferrer" style="background: #ea580c; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购搬瓦工 GIA →</a>
+    <a href="https://www.dmit.io/aff.php?aff=23702&#x26;pid=253" target="_blank" rel="sponsored noopener noreferrer" style="background: #2563eb; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购 DMIT TINY →</a>
+    <a href="https://bwh81.net/aff.php?aff=75629&#x26;pid=87" target="_blank" rel="sponsored noopener noreferrer" style="background: #ea580c; color: #ffffff; padding: 0.65rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.9rem;">选购搬瓦工 GIA →</a>
   </div>
 </div> </article> <div class="back" data-astro-cid-gysqo7gh> <a href="/posts" data-astro-cid-gysqo7gh><span data-astro-cid-gysqo7gh>&larr;</span> 资源中心</a> <a href="/products" data-astro-cid-gysqo7gh>极速挑选方案 <span data-astro-cid-gysqo7gh>&rarr;</span></a> </div> </div> </div> </body></html>
